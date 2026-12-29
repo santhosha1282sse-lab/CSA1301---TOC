@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <string.h>
+int main()
+{
+    char str[100];
+    int i, len, zeros = 0, ones = 0;
+    printf("Enter string: ");
+    scanf("%s", str);
+    len = strlen(str);
+    while(zeros < len && str[zeros] == '0')
+        zeros++;
+    for(i = zeros; i < len; i++)
+        if(str[i] == '1')
+            ones++;
+        else
+            break;
+    if(zeros % 2 == 0 && zeros + ones == len)
+        printf("String Accepted");
+    else
+        printf("String Rejected");
+
+    return 0;
+}
